@@ -8,7 +8,7 @@ Go・Java・AWSを中心に、バックエンドとインフラの設計・開�
 
 2025年4月からはバックエンドに加えてAWSインフラの設計・実装を本格的に担当しています。現在はバックエンド＋インフラ領域のテックリードとして、Claude Codeを活用したAI Agent、リスクベースのレビューフロー、統合テスト・E2Eテスト基盤など、プロダクト横断の開発生産性・品質向上に取り組んでいます。
 
-[Qiita](https://qiita.com/kenji-kawata) · [Selected Writing](#selected-writing) · [Career](#career)
+[Qiita](https://qiita.com/kenji-kawata) · [Speaking](#speaking) · [Selected Writing](#selected-writing) · [Career](#career)
 
 ## Selected Impact
 
@@ -52,6 +52,32 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 
 **Role:** 要件整理、非機能要件、バックエンド設計・実装、AWS実行基盤、性能改善  
 **Tech:** Go / AWS / Snowflake / Excelize / Docker
+
+</details>
+
+<details>
+<summary><strong>AIMSTAR内で生成レポートを共有するメール配信基盤</strong></summary>
+
+### Context
+
+レポート機能で生成したファイルを、Gmailなどの外部メールサービスを介さず、AIMSTAR内からメールで共有できる機能を開発しました。レポートの送信機能だけでなく、受信者が生成済みレポートへ安全にアクセスする仕組み、送信ドメインの認証、メール配信を支えるAWSインフラまで一貫して設計する必要がありました。
+
+### Design & Implementation
+
+- Epic Ownerとして、機能要件・非機能要件の整理、タスク設計、インフラコストの見積もりを担当
+- メール作成・送信など、レポートメール機能のバックエンド全般を設計・実装
+- Amazon SES、SNS、Lambdaの連携をTerraformで設計・構築
+- SES Configuration Setを作成し、メール配信基盤の設定をコード化
+- SPF、DKIM、DMARCを設定し、送信ドメインを認証する仕組みをTerraformで構築
+- 受信者が生成済みレポートへアクセスするための署名付きURLを発行するLambdaを実装
+- 想定するメール配信量からAWSインフラコストを試算
+
+### Result
+
+レポートの生成からメールによる共有までをAIMSTAR内で完結できる機能を構築しました。送信ドメイン認証、メール配信、署名付きURLの発行をAWS上で連携させ、Terraformによって再現可能なインフラとして管理しました。また、実装前に想定配信量を基にコストを試算し、機能要件だけでなくセキュリティと運用コストを含めて設計しました。
+
+**Role:** Epic Owner / バックエンドエンジニア / インフラエンジニア  
+**Tech:** Amazon SES / SNS / Lambda / Terraform / SPF / DKIM / DMARC / Signed URL
 
 </details>
 
@@ -154,6 +180,20 @@ AI駆動開発によってコード変更量が増える一方、すべての変
 - **Epic Owner**：PdMとの要件整理、非機能要件、優先順位、見積もり、進捗管理、コードレビューを担当
 - **Knowledge Sharing**：DDDワークショップと、隔週のバックエンド／システム設計勉強会を1年以上継続
 
+## Speaking
+
+### GolangプロジェクトをDDDで開発してみた！
+
+**golang.tokyo #35 〜カンファレンス後夜祭！〜 / LT / 2024年6月**
+
+Go Conference 2024の1週間後に開催されたコミュニティLTイベントで、Goで開発した給与管理システムを題材に、DDDの設計と実装について発表しました。
+
+- Value Object、Entity、Aggregate、RepositoryのGoでの実装
+- ドメインモデル貧血症を避け、モデルへ性質と振る舞いを持たせる設計
+- 固定データと個別データのモデル分割を見直し、共通モデルとして扱ったドメインモデリングの事例
+
+[Event](https://golangtokyo.connpass.com/event/317973/) · [Slides](https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/edit?usp=sharing)
+
 ## Career
 
 | 期間 | 会社・役割 |
@@ -168,11 +208,12 @@ AI駆動開発によってコード変更量が増える一方、すべての変
 | Area | Technologies |
 |---|---|
 | Languages | Go / Java / TypeScript |
-| Frameworks & Libraries | Spring Boot / Gin / Excelize |
+| Frameworks & Libraries | Spring Boot / Vue.js / Excelize |
 | Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture |
-| Databases & Analytics | MySQL / PostgreSQL / MongoDB / DynamoDB / Redis / Valkey / Snowflake |
-| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS |
-| Infrastructure & Operations | Docker / Terraform / GitLab/Github CI/CD / NewRelic / Datadog |
+| Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Valkey / Snowflake |
+| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS / AWS WAF |
+| Email Delivery & Security | SES Configuration Sets / SPF / DKIM / DMARC |
+| Infrastructure & Operations | Docker / Kubernetes / Terraform / GitLab CI/CD / Datadog |
 | AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
 | Quality & Security | Test Automation / Integration Testing / E2E Testing / Dependabot |
 
