@@ -77,7 +77,7 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 レポートの生成からメールによる共有までをAIMSTAR内で完結できる機能を構築しました。送信ドメイン認証、メール配信、署名付きURLの発行をAWS上で連携させ、Terraformによって再現可能なインフラとして管理しました。また、実装前に想定配信量を基にコストを試算し、機能要件だけでなくセキュリティと運用コストを含めて設計しました。
 
 **Role:** Epic Owner / バックエンドエンジニア / インフラエンジニア  
-**Tech:** Amazon SES / SNS / Lambda / Terraform / SPF / DKIM / DMARC / Signed URL
+**Tech:** Amazon SES / SNS / Lambda / Terraform / SPF / DKIM / DMARC 
 
 </details>
 
