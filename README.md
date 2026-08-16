@@ -234,7 +234,7 @@ Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/
 
 | Area | Technologies |
 |---|---|
-| Languages | Go / Java / TypeScript |
+| Languages | Go / Java |
 | Frameworks & Libraries | Spring Boot / Gin / Excelize |
 | Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture |
 | Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Snowflake |
