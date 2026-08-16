@@ -168,11 +168,11 @@ AI駆動開発によってコード変更量が増える一方、すべての変
 | Area | Technologies |
 |---|---|
 | Languages | Go / Java / TypeScript |
-| Frameworks & Libraries | Spring Boot / Vue.js / Excelize |
+| Frameworks & Libraries | Spring Boot / Gin / Excelize |
 | Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture |
-| Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Valkey / Snowflake |
-| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / AWS WAF |
-| Infrastructure & Operations | Docker / Kubernetes / Terraform / GitLab CI/CD / Datadog |
+| Databases & Analytics | MySQL / PostgreSQL / MongoDB / DynamoDB / Redis / Valkey / Snowflake |
+| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose |
+| Infrastructure & Operations | Docker / Terraform / GitLab/Github CI/CD / NewRelic / Datadog |
 | AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
 | Quality & Security | Test Automation / Integration Testing / E2E Testing / Dependabot |
 
