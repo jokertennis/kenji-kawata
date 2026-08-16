@@ -192,7 +192,8 @@ Go Conference 2024の1週間後に開催されたコミュニティLTイベン�
 - ドメインモデル貧血症を避け、モデルへ性質と振る舞いを持たせる設計
 - 固定データと個別データのモデル分割を見直し、共通モデルとして扱ったドメインモデリングの事例
 
-[Event](https://golangtokyo.connpass.com/event/317973/) · [Slides](https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/edit?usp=sharing)
+Event URL:https://golangtokyo.connpass.com/event/317973/
+Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/edit?usp=sharing
 
 ## Career
 
