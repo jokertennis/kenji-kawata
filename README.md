@@ -6,7 +6,7 @@ Go・Java・AWSを中心に、バックエンドとインフラの設計・開�
 
 複雑な業務要件や非機能要件を整理し、大規模データ処理、高トラフィック、障害分離、長期利用される共通基盤など、技術的な難易度が高い課題を運用可能なシステムへ落とし込むことを得意としています。
 
-現在はバックエンド＋インフラ領域のテックリードとして、プロダクト横断の開発生産性・品質向上、AI Agentを活用した開発基盤、統合テスト・E2Eテスト基盤の整備を担当しています。
+2025年4月からはバックエンドに加えてAWSインフラの設計・実装を本格的に担当しています。現在はバックエンド＋インフラ領域のテックリードとして、Claude Codeを活用したAI Agent、リスクベースのレビューフロー、統合テスト・E2Eテスト基盤など、プロダクト横断の開発生産性・品質向上に取り組んでいます。
 
 [Qiita](https://qiita.com/kenji-kawata) · [Selected Writing](#selected-writing) · [Career](#career)
 
@@ -15,15 +15,17 @@ Go・Java・AWSを中心に、バックエンドとインフラの設計・開�
 | 成果 | 内容 |
 |---|---|
 | **約4時間 → 約30秒** | 1,000万セル規模のExcelレポート生成を高速化 |
-| **最大3,000 RPSを想定** | 最大300万人への配信を要件とするアンケート基盤を設計・実装 |
+| **最大300万人への配信規模** | 配信対象規模を前提に、顧客ごとの期限付きトークンとデータ保存を設計 |
+| **最大3,000 RPSの閲覧負荷** | 配信直後のスパイクアクセスを想定したアンケート閲覧基盤を設計・実装 |
 | **10分2秒 → 38秒** | CIのテストジョブを約94%短縮 |
 | **3分 → 20秒** | Dockerコンテナの起動時間を約89%短縮 |
+| **Claude Code × AI Agent** | リスク判定、統合テスト、コードスキャンを開発フローへ組み込み |
 
 ## What I Do
 
 - **Architecture Design**：トラフィック、可用性、レイテンシ、コスト、障害影響範囲を整理し、実装・運用可能な構成へ落とし込む
 - **Performance Engineering**：ログ、実行時間、実行計画、データ量、計算量を基にボトルネックを特定し、アプリケーションから実行基盤まで改善する
-- **Platform Engineering**：テスト、レビュー、セキュリティ検査、AI Agent活用など、複数の開発者へ効果が広がる仕組みを構築する
+- **Platform Engineering**：Claude Codeを活用したAI Agent、テスト、レビュー、セキュリティ検査など、複数の開発者へ効果が広がる仕組みを構築する
 - **Technical Leadership**：要件整理、非機能要件、見積もり、タスク設計、コードレビュー、設計ワークショップまで一貫して担当する
 
 ## Selected Work
@@ -54,17 +56,17 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 </details>
 
 <details>
-<summary><strong>最大300万人・3,000 RPSを想定したアンケート基盤</strong></summary>
+<summary><strong>配信対象最大300万人・閲覧ピーク3,000 RPSを要件としたアンケート基盤</strong></summary>
 
 ### Context
 
-配信直後のスパイクアクセスを想定しながら、アンケート側と既存プロダクトの障害影響範囲を分離する必要がありました。
+複数テナントを合計して最大300万人へアンケートURLを配信する要件があり、顧客ごとに一意な期限付きトークンを発行・管理する必要がありました。一方、配信直後のアンケート閲覧では最大3,000 RPSのスパイクアクセスを想定していました。さらに、アンケート側と既存プロダクトの障害影響範囲を分離する必要がありました。
 
 ### Design & Implementation
 
 - API Gateway＋Lambdaによる閲覧・回答API
 - CloudFront＋S3による静的ページとアンケート定義の配信
-- 期限付きトークンによる閲覧対象の制限
+- シナリオ・顧客・アンケートの組み合わせごとに発行する期限付きトークンによる閲覧対象の制限
 - DynamoDBのアクセスパターン、PK・SK・GSI設計
 - 集計更新のホットキーを避けるwrite sharding
 - Firehose、S3、Lambda、Snowflakeによる非同期データ連携
@@ -72,7 +74,7 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 
 ### Result
 
-最大300万人への配信、ピーク3,000 RPS、可用性99.9%という設計要件に対し、トラフィック、データ保存、分析連携、障害分離を一貫して考慮したアーキテクチャを構築しました。
+最大300万人への配信要件に対しては、顧客単位のトークンと配信から分析連携までのデータを管理できる構成を設計しました。閲覧ピーク3,000 RPSと可用性99.9%の目標に対しては、API Gateway＋LambdaとCloudFront＋S3を組み合わせ、閲覧負荷を既存プロダクトから分離した基盤を構築しました。
 
 **Role:** Epic Owner、要件整理、コスト見積もり、バックエンド設計・実装、AWSインフラ設計・実装  
 **Tech:** Go / API Gateway / Lambda / CloudFront / S3 / DynamoDB / Firehose / Snowflake
@@ -103,18 +105,29 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 </details>
 
 <details>
-<summary><strong>プロダクト横断の開発生産性・品質基盤</strong></summary>
+<summary><strong>Claude Codeを活用したAI Agent・品質基盤</strong></summary>
 
-バックエンド＋インフラ領域のテックリードとして、約10名のProduct Engineerを支援するPlatform Engineeringに取り組んでいます。
+### Context
 
-- PRの差分と変更対象をAI Agentが解析し、変更リスクに応じてレビュー経路を振り分けるセルフマージ判定
-- 実DBへ接続する統合テスト環境と、AI Agentが実装・テスト・修正を一連で行うためのルール整備
-- AIによるコード固有のリスク検査とDependabotによる既知脆弱性検査
-- マイクロサービスを横断するゴールデンテスト型E2E基盤
-- DDDを軸とした設計ワークショップ
-- 1年以上、隔週で継続するバックエンド／システム設計勉強会
+AI駆動開発によってコード変更量が増える一方、すべての変更を同じレビューフローへ通すことによる待ち時間と、人手だけではバグ・セキュリティリスクを網羅しにくいことが課題でした。また、既存のテストはMockを利用したUnit Testが中心で、実DBやマイクロサービス間連携の確認を手動作業へ依存していました。
 
-個人の実装速度だけでなく、開発組織全体が安全に速く変更できる状態をつくることを重視しています。
+### Design & Implementation
+
+- Claude Codeを利用し、PRの差分と変更対象から変更リスクを判定するAI Agentを構築
+- 低リスクの変更だけをセルフマージ候補とし、重要ロジックや影響範囲の大きい変更は人によるレビューを必須とするルールを実装
+- テストケースの考え方、テストコードの作成・実行方法をClaude CodeのSkillとして定義
+- 実DBへ接続する統合テストを、AI Agentが実装・実行・修正する開発フローへ統合
+- Claude CodeのDynamic Workflowsを利用し、リポジトリ全体から潜在的なバグやセキュリティリスクを抽出するコードスキャンツールを内製
+- Dependabotによる依存ライブラリの既知脆弱性検査と役割を分担
+- マイクロサービスを横断するゴールデンテスト型E2E基盤を構築
+
+### Result
+
+低リスクな変更ではレビュー待ちを減らし、人によるレビューを高リスクな変更へ集中させるフローを整備しました。また、実DBを含むリグレッションテストとサービス横断のE2Eテストを自動化し、Claude Codeによる継続的なコードスキャンでは、リリース前に重大な問題候補を検知できる検査フローを構築しました。
+
+**Role:** Platform Engineer / バックエンド＋インフラ テックリード  
+**Scope:** 約10名のProduct Engineerを支援するプロダクト横断基盤  
+**Tech:** Claude Code / Dynamic Workflows / AI Agent Skills / Dependabot / Integration Testing / E2E Testing
 
 </details>
 
@@ -146,7 +159,8 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 | 期間 | 会社・役割 |
 |---|---|
 | 2026年4月〜現在 | 株式会社GROWTH VERSE — Platform Engineer / バックエンド＋インフラ テックリード |
-| 2023年11月〜2026年4月 | 株式会社GROWTH VERSE — バックエンドエンジニア兼Epic Owner |
+| 2025年4月〜2026年3月 | 株式会社GROWTH VERSE — バックエンドエンジニア兼Epic Owner（AWSインフラの設計・実装を兼任） |
+| 2023年11月〜2025年3月 | 株式会社GROWTH VERSE — バックエンドエンジニア兼Epic Owner |
 | 2022年〜2023年10月 | 株式会社オプティム — OPTiM Storeリプレイスのバックエンド設計・開発 |
 
 ## Tech Stack
@@ -154,19 +168,26 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 | Area | Technologies |
 |---|---|
 | Languages | Go / Java / TypeScript |
-| Backend | Spring Boot / jOOQ / REST API / Microservices / DDD |
-| Cloud & Infrastructure | AWS Lambda / API Gateway / S3 / CloudFront / Firehose / Docker / Kubernetes / Terraform |
-| Data | MySQL / DynamoDB / Snowflake |
-| Quality & Operations | GitLab CI/CD / Datadog / Test Automation / E2E Testing / Dependabot |
+| Frameworks & Libraries | Spring Boot / Vue.js / Excelize |
+| Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture |
+| Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Valkey / Snowflake |
+| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / AWS WAF |
+| Infrastructure & Operations | Docker / Kubernetes / Terraform / GitLab CI/CD / Datadog |
+| AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
+| Quality & Security | Test Automation / Integration Testing / E2E Testing / Dependabot |
 
 技術を列挙することより、要件・制約・運用条件に応じて選定理由とトレードオフを説明できることを重視しています。
 
 ## Selected Writing
 
-- [1,000万件のExcelレポート生成処理を約4時間から約30秒に高速化](https://growth-verse.hatenablog.jp/entry/2025/04/30/132737)
-- [大量データのExcel出力でSetCellValueを選択した理由](https://growth-verse.hatenablog.jp/entry/2025/01/28/151255)
-- [CIの自動テストのjobを10分2秒から38秒へ短縮](https://qiita.com/kenji-kawata/items/6fc2846918cfbde33e3d)
-- [Dockerコンテナの起動時間を3分から20秒へ短縮](https://qiita.com/kenji-kawata/items/fceba7b8cc7c3dabac21)
+| Article | Focus |
+|---|---|
+| [1,000万件のExcelレポート生成処理を約4時間から約30秒に高速化](https://growth-verse.hatenablog.jp/entry/2025/04/30/132737) | Go / アルゴリズム / メモリ・性能最適化 |
+| [Goで迷わないための設計指針：composition・embedding・interfaceの使い分け](https://qiita.com/kenji-kawata/items/4333ec1f994d5db2b183) | Go / ソフトウェア設計 |
+| [RDB理解者向けのDynamoDB入門記事](https://qiita.com/kenji-kawata/items/06db3e606b66b85b98ab) | DynamoDB / データモデリング / コスト設計 |
+| [キャッシュを超えて理解するRedisの仕組みと設計判断](https://qiita.com/kenji-kawata/items/c9060492737d6de57175) | Redis / データ構造 / ストレージ選定 |
+| [Saga Patternに関してGolangでまとめてみた！](https://qiita.com/kenji-kawata/items/a2f9cbb52d68edd4c0dc) | Go / 分散トランザクション / マイクロサービス |
+| [dockerコンテナの起動時間を3分から20秒まで縮めることに成功した経験談](https://qiita.com/kenji-kawata/items/fceba7b8cc7c3dabac21) | Docker / ボトルネック調査 / 性能改善 |
 
 その他の記事は[Qiita](https://qiita.com/kenji-kawata)にまとめています。
 
@@ -178,4 +199,3 @@ Senior Backend Engineer、Tech Lead、Platform Engineerとして、次のよう�
 - 複雑な業務ドメインのモデリングとアーキテクチャ設計
 - プロダクトの要件整理から実装・改善までを一貫して担当できる開発
 - 複数チームへ効果が広がる開発基盤・品質基盤
-
