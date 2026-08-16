@@ -8,7 +8,7 @@ Go・Java・AWSを中心に、バックエンドとインフラの設計・開�
 
 2025年4月からはバックエンドに加えてAWSインフラの設計・実装を本格的に担当しています。現在はバックエンド＋インフラ領域のテックリードとして、Claude Codeを活用したAI Agent、リスクベースのレビューフロー、統合テスト・E2Eテスト基盤など、プロダクト横断の開発生産性・品質向上に取り組んでいます。
 
-[Qiita](https://qiita.com/kenji-kawata) · [Speaking](#speaking) · [Selected Writing](#selected-writing) · [Career](#career)
+[Qiita](https://qiita.com/kenji-kawata) 
 
 ## Selected Impact
 
