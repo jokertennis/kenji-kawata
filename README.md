@@ -212,7 +212,7 @@ Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/
 | Frameworks & Libraries | Spring Boot / Vue.js / Excelize |
 | Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture |
 | Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Valkey / Snowflake |
-| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS / AWS WAF |
+| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS |
 | Email Delivery & Security | SES Configuration Sets / SPF / DKIM / DMARC |
 | Infrastructure & Operations | Docker / Kubernetes / Terraform / GitLab CI/CD / Datadog |
 | AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
