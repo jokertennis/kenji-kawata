@@ -236,11 +236,11 @@ Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/
 |---|---|
 | Languages | Go / Java |
 | Frameworks & Libraries | Spring Boot / Gin / Excelize |
-| Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture |
+| Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture / Distributed System |
 | Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Snowflake |
 | AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS |
 | Email Delivery & Security | SES Configuration Sets / SPF / DKIM / DMARC |
-| Infrastructure & Operations | Docker / Kubernetes / Terraform / GitLab CI/CD / Datadog |
+| Infrastructure & Operations | Docker / Terraform / GitLab CI/CD / Datadog / NewRelic |
 | AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
 | Quality & Security | Test Automation / Integration Testing / E2E Testing / Dependabot |
 
