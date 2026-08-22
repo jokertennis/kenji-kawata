@@ -244,8 +244,6 @@ Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/
 | AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
 | Quality & Security | Test Automation / Integration Testing / E2E Testing / Dependabot |
 
-技術を列挙することより、要件・制約・運用条件に応じて選定理由とトレードオフを説明できることを重視しています。
-
 ## Selected Writing
 
 | Article | Focus |
