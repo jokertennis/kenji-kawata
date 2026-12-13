@@ -225,7 +225,7 @@ Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/
 
 | 期間 | 会社・役割 |
 |---|---|
-| 2026年4月〜現在 | 株式会社GROWTH VERSE — Platform Engineer / バックエンド＋インフラ テックリード |
+| 2026年4月〜2026年12月 | 株式会社GROWTH VERSE — Platform Engineer / バックエンド＋インフラ テックリード |
 | 2025年4月〜2026年3月 | 株式会社GROWTH VERSE — バックエンドエンジニア兼Epic Owner（AWSインフラの設計・実装を兼任） |
 | 2023年11月〜2025年3月 | 株式会社GROWTH VERSE — バックエンドエンジニア兼Epic Owner |
 | 2022年〜2023年10月 | 株式会社オプティム — OPTiM Storeリプレイスのバックエンド設計・開発 |
