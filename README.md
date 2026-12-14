@@ -17,6 +17,7 @@ Go・Java・AWSを中心に、バックエンドとインフラの設計・開�
 | **約4時間 → 約30秒** | 1,000万セル規模のExcelレポート生成を高速化 |
 | **最大300万人への配信規模** | 配信対象規模を前提に、顧客ごとの期限付きトークンとデータ保存を設計 |
 | **最大3,000 RPSの閲覧負荷** | 配信直後のスパイクアクセスを想定したアンケート閲覧基盤を設計・実装 |
+| **PostgreSQL 14 → 17** | 年間約390万円の延長サポート料金を回避。4サービスが共有するAuroraを顧客への影響なくアップグレード（dev・qa・stg・demoで実施、prodは手順書化） |
 | **10分2秒 → 38秒** | CIのテストジョブを約94%短縮 |
 | **3分 → 20秒** | Dockerコンテナの起動時間を約89%短縮 |
 | **Claude Code × AI Agent** | リスク判定、統合テスト、コードスキャンを開発フローへ組み込み |
@@ -78,6 +79,33 @@ Snowflakeから取得したデータをExcelテンプレートへ書き込み、
 
 **Role:** Epic Owner / バックエンドエンジニア / インフラエンジニア  
 **Tech:** Amazon SES / SNS / Lambda / Terraform / SPF / DKIM / DMARC 
+
+</details>
+
+<details>
+<summary><strong>Aurora PostgreSQL 14→17：コスト削減のためのメジャーアップグレードを方針整理から推進</strong></summary>
+
+### Context
+
+4つのマイクロサービスが共有するAurora PostgreSQL 14系の標準サポート終了が近づき、そのままでは延長サポート料金が発生する状況でした。お客様が日常的に利用している環境も含まれるため、コストを削減しつつ、お客様への影響を最小限に抑えてアップグレードを進める必要がありました。
+
+### Design & Implementation
+
+- アップグレード方式とダウンタイム、切り戻し時の影響範囲を整理した複数案を作成し、CSと方針の合意を取得
+- お客様への影響に応じて環境ごとに方式を使い分け、開発環境はin-place、お客様が利用する環境はBlue/Green Deploymentsでアップグレード
+- 切り替え後に問題が起きた場合に備え、新環境から旧環境へ逆向きの論理レプリケーションを用意し、データを保ったまま旧バージョンへ戻せる経路を確保
+- 方針整理から手順書作成、関係者への共有、作業の実施までを一貫して推進
+
+### Result
+
+dev・qa・stg・demo環境で、お客様への影響なく14系から17系へのアップグレードを完了し、延長サポート料金の発生を防ぎました。回避した料金は、4環境で年間約390万円（延長サポートの3年目は年間約780万円）と試算しています。prod環境については、これらの環境での実施結果を反映した手順書をまとめました。
+
+参考として、prod環境も同じ条件で試算すると、年間約470万円（3年目は年間約940万円）の延長サポート料金がかかる見込みです。
+
+※ 試算：直近30日の平均ACU（dev・qa・stg・demoの合計 約29 ACU、prod 約35 ACU）× 東京リージョンのAurora Serverless v2延長サポート料金（1・2年目 0.102ドル / ACU時間、3年目 0.204ドル）× 8,760時間。1ドル150円で換算。
+
+**Role:** 方針整理、CS・関係者との合意形成、dev・qa・stg・demoでの作業の実施、prodの手順書作成  
+**Tech:** Aurora PostgreSQL / RDS Blue/Green Deployments / Logical Replication / Terraform
 
 </details>
 
@@ -237,8 +265,8 @@ Slides:https://docs.google.com/presentation/d/19OqSL75SX6QzVrqgkWO3srvs_PeE731J/
 | Languages | Go / Java |
 | Frameworks & Libraries | Spring Boot / Gin / Excelize |
 | Backend & Architecture | REST API / RDB / Microservices / DDD / Event-driven Architecture / Distributed System |
-| Databases & Analytics | MySQL / MongoDB / DynamoDB / Redis / Snowflake |
-| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS / SQS |
+| Databases & Analytics | MySQL / PostgreSQL (Aurora) / MongoDB / DynamoDB / Redis / Snowflake |
+| AWS | Lambda / API Gateway / S3 / CloudFront / Firehose / SES / SNS / SQS / RDS / EventBridge |
 | Email Delivery & Security | SES Configuration Sets / SPF / DKIM / DMARC |
 | Infrastructure & Operations | Docker / Terraform / GitLab CI/CD / Datadog / NewRelic |
 | AI-assisted Development | Claude Code / Dynamic Workflows / AI Agent Skills / AI-based Code Scanning |
